@@ -2,6 +2,17 @@
  * College Attendance & Performance Analytics System - Frontend Application
  */
 
+const API_BASE_URL = 'https://collage-project-v2.onrender.com';
+
+const originalFetch = window.fetch.bind(window);
+
+window.fetch = (input, ...args) => {
+    if (typeof input === 'string' && input.startsWith('/api/')) {
+        input = API_BASE_URL + input;
+    }
+    return originalFetch(input, ...args);
+};
+
 const state = {
   currentPage: 'dashboard',
   students: [],
